@@ -1,0 +1,299 @@
+```html
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michi Postres | Repostería y Antojos</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes de Google: Quicksand para títulos amigables y Plus Jakarta Sans para lectura limpia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Configuración de paleta personalizada en Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Quicksand"', 'sans-serif'],
+                    },
+                    colors: {
+                        crema: {
+                            50: '#FFFDF9',
+                            100: '#FDF6EC',
+                            200: '#F9E8D2',
+                        },
+                        rosa: {
+                            100: '#FCE7EB',
+                            200: '#F8C8D2',
+                            400: '#F08CA2',
+                            500: '#E56B85',
+                        },
+                        choco: {
+                            700: '#5C3A2E',
+                            800: '#462A20',
+                            900: '#331D15',
+                        },
+                        caramelo: '#D98A4E'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-crema-50 text-choco-800 antialiased selection:bg-rosa-200 selection:text-choco-900">
+
+    <!-- ================= ENCABEZADO / NAVBAR ================= -->
+    <header class="sticky top-0 z-40 bg-crema-50/90 backdrop-blur-md border-b border-crema-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo con silueta sutil de gatito ("michi") -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl bg-rosa-100 border-2 border-rosa-200 flex items-center justify-center text-choco-800 group-hover:scale-105 transition-transform shadow-sm">
+                    <!-- SVG minimalista de cara de gatito con orejas -->
+                    <svg class="w-7 h-7 fill-current text-choco-800" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 8L12.5 13.5C14.2 12.8 16.1 12.5 18 12.5C19.9 12.5 21.8 12.8 23.5 13.5L30 8L28.5 18.5C29.5 20.1 30 22 30 24C30 29.5 24.6 33 18 33C11.4 33 6 29.5 6 24C6 22 6.5 20.1 7.5 18.5L6 8Z" fill="#F8C8D2" stroke="#462A20" stroke-width="2.2" stroke-linejoin="round"/>
+                        <!-- Ojitos cerrados felices -->
+                        <path d="M12.5 22.5C13.2 21.5 14.5 21.5 15.2 22.5" stroke="#462A20" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M20.8 22.5C21.5 21.5 22.8 21.5 23.5 22.5" stroke="#462A20" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <!-- Nariz y boquita de michi -->
+                        <path d="M17 25.5L18 26.5L19 25.5" stroke="#462A20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <path d="M15.5 27.5C16.5 28.5 17.5 28 18 26.8C18.5 28 19.5 28.5 20.5 27.5" stroke="#462A20" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-2xl tracking-tight text-choco-900 block leading-none">Michi Postres</span>
+                    <span class="text-xs font-medium text-rosa-500 tracking-wide">Dulzura & Antojos</span>
+                </div>
+            </a>
+
+            <!-- Navegación Desktop -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-choco-700">
+                <a href="#inicio" class="hover:text-rosa-500 transition-colors">Inicio</a>
+                <a href="#menu" class="hover:text-rosa-500 transition-colors">Nuestro Menú</a>
+                <a href="#contacto" class="hover:text-rosa-500 transition-colors">Cómo Pedir</a>
+            </nav>
+
+            <!-- Botón de Carrito / Pedido -->
+            <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-choco-800 hover:bg-choco-900 text-crema-50 px-4 py-2.5 rounded-2xl font-medium text-sm transition-all shadow-sm active:scale-95">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+                <span class="hidden sm:inline">Mi Pedido</span>
+                <span id="cart-badge" class="bg-rosa-400 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= HERO / PORTADA ================= -->
+    <section id="inicio" class="relative overflow-hidden py-12 sm:py-20 bg-gradient-to-b from-crema-100 to-crema-50">
+        <!-- Decoración sutil de huellitas de gato en el fondo -->
+        <div class="absolute top-10 right-10 opacity-10 pointer-events-none select-none rotate-12">
+            <svg class="w-32 h-32 text-choco-800 fill-current" viewBox="0 0 24 24">
+                <circle cx="12" cy="15" r="4"/>
+                <circle cx="7" cy="10" r="2"/>
+                <circle cx="10.5" cy="7.5" r="2"/>
+                <circle cx="13.5" cy="7.5" r="2"/>
+                <circle cx="17" cy="10" r="2"/>
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Texto principal -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rosa-100 border border-rosa-200 text-choco-800 text-xs sm:text-sm font-semibold">
+                        <span>🐾 Hechos con amor y el toque secreto de la casa</span>
+                    </div>
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-choco-900 leading-tight">
+                        Antojos que te hacen <span class="text-rosa-500 underline decoration-rosa-200 decoration-4 underline-offset-4">ronronear</span> de felicidad
+                    </h1>
+                    <p class="text-base sm:text-lg text-choco-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Desde postres caseros súper cremosos hasta unas alitas irresistibles para compartir. Preparamos cada orden al momento con ingredientes frescos.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-rosa-500 hover:bg-rosa-400 text-white font-semibold shadow-md shadow-rosa-200 transition-all text-center">
+                            Ver Menú y Precios
+                        </a>
+                        <a href="#contacto" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-crema-100 text-choco-800 border border-crema-200 font-semibold transition-all text-center">
+                            Pedir por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta visual destacada -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white p-4 rounded-3xl shadow-xl shadow-choco-900/5 border border-crema-200 rotate-1 hover:rotate-0 transition-transform duration-300">
+                        <img 
+                            src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/800x600/FCE7EB/462A20?text=Michi+Postres'"
+                            alt="Delicioso Cheesecake artesanal" 
+                            class="w-full h-72 sm:h-80 object-cover rounded-2xl"
+                        >
+                        <div class="mt-4 flex items-center justify-between px-2">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-rosa-500">Favorito de la casa</p>
+                                <h3 class="font-display font-bold text-lg text-choco-900">Cheesecake Cremoso</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-crema-100 text-choco-800 font-bold text-sm">
+                                ¡Recién horneado!
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECCIÓN DE MENÚ ================= -->
+    <section id="menu" class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Encabezado de sección y barra de filtros -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-rosa-500 font-bold text-sm uppercase tracking-wider">Nuestro Menú</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-choco-900 mt-1">Elige tu antojo favorito</h2>
+                <p class="text-choco-700 mt-3 text-sm sm:text-base">
+                    Agrega tus postres o snacks al pedido y envíalo directo a nuestro WhatsApp con un clic.
+                </p>
+                
+                <!-- Botones de filtro -->
+                <div class="flex flex-wrap justify-center gap-2 mt-6">
+                    <button onclick="filterMenu('todos')" id="btn-todos" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-choco-800 text-white transition-all">
+                        Todos (5)
+                    </button>
+                    <button onclick="filterMenu('postres')" id="btn-postres" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-crema-100 text-choco-800 hover:bg-rosa-100 transition-all">
+                        🍰 Postres Dulces
+                    </button>
+                    <button onclick="filterMenu('salado')" id="btn-salado" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-crema-100 text-choco-800 hover:bg-rosa-100 transition-all">
+                        🍗 Snacks Salados
+                    </button>
+                </div>
+            </div>
+
+            <!-- Nota informativa discreta para el dueño del negocio -->
+            <div class="mb-8 p-3.5 rounded-2xl bg-crema-100 border border-crema-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-choco-700">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">💡</span>
+                    <span><strong>Tip para ti:</strong> Puedes hacer clic sobre cualquier precio en las tarjetas para editarlo al instante si deseas actualizar tus costos.</span>
+                </div>
+                <button onclick="resetPrices()" class="text-rosa-500 hover:underline font-semibold whitespace-nowrap">Restaurar precios</button>
+            </div>
+
+            <!-- Grid de Tarjetas de Productos -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Las tarjetas se renderizan dinámicamente con JS para facilitar la edición de precios y el carrito -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECCIÓN DE CONTACTO Y CONFIGURACIÓN WHATSAPP ================= -->
+    <section id="contacto" class="py-16 bg-crema-100 border-t border-crema-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-crema-200 text-center space-y-6">
+                <div class="w-14 h-14 bg-rosa-100 text-rosa-500 rounded-2xl flex items-center justify-center mx-auto text-2xl">
+                    🐾
+                </div>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-choco-900">¿Listo para hacer tu pedido?</h2>
+                <p class="text-choco-700 max-w-xl mx-auto text-sm sm:text-base">
+                    Selecciona tus productos arriba o mándanos un mensaje directo para consultar sabores del día, entregas a domicilio o pedidos especiales para eventos.
+                </p>
+
+                <!-- Campo opcional para que el dueño ponga su número real de WhatsApp -->
+                <div class="max-w-md mx-auto pt-2">
+                    <label for="whatsapp-number" class="block text-xs font-semibold text-choco-700 uppercase tracking-wider mb-1.5">
+                        Número de WhatsApp de Michi Postres (Editable)
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <input 
+                            type="tel" 
+                            id="whatsapp-number" 
+                            value="5215512345678" 
+                            placeholder="Ej. 5215512345678"
+                            class="w-full px-4 py-2.5 rounded-xl bg-crema-50 border border-crema-200 text-choco-900 text-sm font-medium focus:outline-none focus:border-rosa-400 text-center"
+                        >
+                    </div>
+                    <p class="text-[11px] text-choco-700/70 mt-1">Incluye código de país sin el signo + (Ej. 52 para México)</p>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="sendDirectWhatsApp()" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold shadow-md transition-all">
+                        <!-- Icono WhatsApp -->
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        <span>Enviar Mensaje por WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-choco-900 text-crema-200 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="text-xl">🐱</span>
+                <span class="font-display font-bold text-lg text-white">Michi Postres</span>
+            </div>
+            <p class="text-crema-200/80 text-center">Hecho con cariño y mucho sabor • Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <!-- ================= BOTON FLOTANTE DE WHATSAPP ================= -->
+    <button 
+        onclick="toggleCart()" 
+        aria-label="Abrir pedido de WhatsApp"
+        class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white px-5 py-3.5 rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all font-bold text-sm"
+    >
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span>Pedir ahora</span>
+    </button>
+
+    <!-- ================= PANEL LATERAL DEL CARRITO / RESUMEN DE PEDIDO ================= -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Fondo oscuro desenfocado -->
+        <div onclick="toggleCart()" class="absolute inset-0 bg-choco-900/40 backdrop-blur-xs transition-opacity"></div>
+        
+        <!-- Contenedor deslizante -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-crema-50 shadow-2xl flex flex-col justify-between border-l border-crema-200">
+            <!-- Cabecera del carrito -->
+            <div class="p-6 border-b border-crema-200 flex items-center justify-between bg-white">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">🛍️</span>
+                    <h3 class="font-display font-bold text-xl text-choco-900">Tu Pedido Michi</h3>
+                </div>
+                <button onclick="toggleCart()" class="p-2 rounded-xl text-choco-700 hover:bg-crema-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Lista de productos agregados -->
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Se llena con JS -->
+            </div>
+
+            <!-- Pie del carrito con total y botón de envío -->
+            <div class="p-6 bg-white border-t border-crema-200 space-y-4">
+                <div class="flex items-center justify-between text-lg font-bold text-choco-900">
+                    <span>Total estimado:</span>
+                    <span id="cart-total" class="text-rosa-500 text-2xl">$0</span>
+                </div>
+                <button onclick="checkoutWhatsApp()" class="w-full py-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold shadow-md flex items-center justify-center gap-2 transition-all">
+                    <span>Enviar Pedido por WhatsApp</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NOTIFICACIÓN TOAST (REEMPLAZO DE ALERT) ================= -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-choco-900 text-white px-5 py-3 rounded-2xl shadow-lg text-sm f
